@@ -9,11 +9,11 @@ on:
 env:
   FORCE_COLOR: "1"
   # renovate: datasource=pypi depName=llm
-  LLM_VERSION: 0.38
+  LLM_VERSION: ~=0.38
   # renovate: datasource=pypi depName=llm-github-models
-  LLM_GITHUB_MODELS_VERSION: 0.18.0
+  LLM_GITHUB_MODELS_VERSION: ~=0.18.0
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.13.9
+  UV_VERSION: ~=0.13.9
 
 jobs:
   update_openapi_specification:
@@ -40,7 +40,7 @@ jobs:
       run: git diff --quiet tests/__snapshots__
     - name: Install LLM with GitHub Models
       if: steps.check_snapshot_changes.outcome == 'failure'
-      run: uv tool install --with llm-github-models==${{ env.LLM_GITHUB_MODELS_VERSION }} --with llm==${{ env.LLM_VERSION }} llm
+      run: uv tool install --with "llm-github-models${{ env.LLM_GITHUB_MODELS_VERSION }} --with "llm${{ env.LLM_VERSION }} llm
     - name: Review catalog changes
       if: steps.check_snapshot_changes.outcome == 'failure'
       id: review-catalog-changes
