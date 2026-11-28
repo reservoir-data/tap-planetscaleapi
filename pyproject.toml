@@ -1,126 +1,122 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [
+  "hatch-vcs==0.5",
+  "hatchling==1.33",
+]
+
 [project]
 name = "tap-planetscaleapi"
-dynamic = [
-    "version",
-]
 description = "Singer tap for PlanetScaleAPI, built with the Meltano Singer SDK."
-authors = [{ name = "Edgar Ramírez-Mondragón", email = "edgarrm358@gmail.com" }]
-requires-python = ">=3.12"
 readme = "README.md"
-license = "Apache-2.0"
 keywords = [
-    "ELT",
-    "PlanetScaleAPI",
+  "ELT",
+  "PlanetScaleAPI",
 ]
+license = "Apache-2.0"
+requires-python = ">=3.13"
 classifiers = [
-    "Intended Audience :: Developers",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
+]
+dynamic = [
+  "version",
 ]
 dependencies = [
-    "singer-sdk~=0.55.0a1",
-    "toolz~=1.2.0",
+  "singer-sdk~=0.55.0a1",
+  "toolz~=1.2.0",
 ]
-
+[[project.authors]]
+name = "Edgar Ramírez-Mondragón"
+email = "edgarrm358@gmail.com"
 [project.optional-dependencies]
-s3 = ["s3fs>=2025.5.0"]
-
+s3 = [ "s3fs>=2025.5" ]
 [project.urls]
-Homepage = "https://github.com/reservoir-data/tap-planetscalepi"
-Documentation = "https://github.com/reservoir-data/tap-planetscalepi#"
 "Issue Tracker" = "https://github.com/reservoir-data/tap-planetscalepi/issues"
+Documentation = "https://github.com/reservoir-data/tap-planetscalepi#"
+Homepage = "https://github.com/reservoir-data/tap-planetscalepi"
 Repository = "https://github.com/reservoir-data/tap-planetscalepi"
-
 [project.scripts]
 tap-planetscaleapi = "tap_planetscaleapi.tap:TapPlanetScaleAPI.cli"
 
 [dependency-groups]
 dev = [
-    "mypy>=1.18.0",
-    "pytest>=9",
-    "requests-cache>=1.3.2",
-    "singer-sdk[testing]",
-    "syrupy>=5.0.0",
-    "ty>=0.0.1a28",
+  "mypy>=1.18",
+  "pytest>=9",
+  "requests-cache>=1.3.2",
+  "singer-sdk[testing]",
+  "syrupy>=5",
+  "ty>=0.0.1a28",
 ]
 
+[tool.hatch]
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.uv]
+required-version = ">=0.13"
+
+[tool.ruff]
+required-version = ">=0.17"
+line-length = 140
+src = [ "tap_planetscaleapi" ]
+preview = true
+[tool.ruff.lint]
+select = [ "ALL" ]
+ignore = [
+  "missing-trailing-comma",                    # missing-trailing-comma
+  "single-line-implicit-string-concatenation", # single-line-implicit-string-concatenation
+]
+per-file-ignores."tests/**" = [ "assert" ]
+flake8-annotations.allow-star-arg-any = true
+flake8-copyright.author = "Edgar Ramírez-Mondragón"
+flake8-copyright.min-file-size = 1024  # Avoid enforcing a header on files smaller than 1024 bytes.
+isort.known-first-party = [ "tap_planetscaleapi" ]
+pydocstyle.convention = "google"
+
+[tool.pyproject-fmt]
+max_supported_python = "3.16"
+table_format = "long"
+
 [tool.mypy]
+follow_untyped_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_return_any = true
+warn_unreachable = true
 enable_error_code = [
   "ignore-without-code",
   "redundant-expr",
   "truthy-bool",
 ]
-follow_untyped_imports = true
 strict = true
-warn_no_return = true
-warn_redundant_casts = true
-warn_return_any = true
-warn_unreachable = true
 warn_unused_configs = true
-warn_unused_ignores = true
-
 [[tool.mypy.overrides]]
-ignore_missing_imports = true
 module = [
-    "toolz.*",  # https://github.com/pytoolz/toolz/issues/496
+  "toolz.*", # https://github.com/pytoolz/toolz/issues/496
 ]
-
-[tool.ruff]
-line-length = 140
-preview = true
-required-version = ">=0.16"
-src = ["tap_planetscaleapi"]
-
-[tool.ruff.lint]
-ignore = [
-    "missing-trailing-comma",  # missing-trailing-comma
-    "single-line-implicit-string-concatenation",  # single-line-implicit-string-concatenation
-]
-select = ["ALL"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["assert"]
-
-[tool.ruff.lint.flake8-copyright]
-author = "Edgar Ramírez-Mondragón"
-min-file-size = 1024  # Avoid enforcing a header on files smaller than 1024 bytes.
-
-[tool.ruff.lint.flake8-annotations]
-allow-star-arg-any = true
-
-[tool.ruff.lint.isort]
-known-first-party = ["tap_planetscaleapi"]
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"
-
-[build-system]
-requires = [
-    "hatchling==1.33.0",
-    "hatch-vcs==0.5",
-]
-build-backend = "hatchling.build"
+ignore_missing_imports = true
 
 [tool.pytest]
 addopts = [
   "-ra",
 ]
+filterwarnings = [
+  "error",
+  "default:Fields in transformed catalog but not in records:UserWarning",
+  "ignore:No records returned in stream:UserWarning",
+  "ignore:No records were available to test:UserWarning",
+]
 log_level = "INFO"
 minversion = "9.0"
-filterwarnings = [
-    "error",
-    "default:Fields in transformed catalog but not in records:UserWarning",
-    "ignore:No records returned in stream:UserWarning",
-    "ignore:No records were available to test:UserWarning",
-]
 strict = true
 testpaths = [
   "tests",
 ]
-
-[tool.hatch.version]
-fallback-version = "0.0.0"
-source = "vcs"
