@@ -9,7 +9,7 @@
             "type": "python",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_planetscaleapi",
+            "program": "src/tap_planetscaleapi",
             "justMyCode": false,
             "args": [
                 "--config",

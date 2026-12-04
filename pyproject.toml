@@ -65,7 +65,7 @@ required-version = ">=0.13"
 [tool.ruff]
 required-version = ">=0.17"
 line-length = 140
-src = [ "tap_planetscaleapi" ]
+src = [ "src" ]
 preview = true
 [tool.ruff.lint]
 select = [ "ALL" ]
@@ -133,8 +133,8 @@ description = "run tests on Python {py_dot_ver}"
 description = "type checks"
 dependency_groups = [ "dev" ]
 commands = [
-  [ "mypy", "tap_planetscaleapi", "tests" ],
-  [ "ty", "check", "tap_planetscaleapi", "tests" ],
+  [ "mypy", "src", "tests" ],
+  [ "ty", "check", "src", "tests" ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]

@@ -15,7 +15,7 @@ import sys
 import urllib.request
 
 OPENAPI_URL = "https://api.planetscale.com/v1/openapi-spec"
-PATH = "tap_planetscaleapi/openapi/openapi.json"
+PATH = "src/tap_planetscaleapi/openapi/openapi.json"
 
 logging.basicConfig(format="%(levelname)s - %(message)s", level=logging.INFO)
 logger = logging.getLogger()
