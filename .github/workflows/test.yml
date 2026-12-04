@@ -1,29 +1,10 @@
-### A CI workflow template that runs linting and python testing
-
 name: Test tap-planetscaleapi
-
-permissions:
-  contents: read
 
 on:
   push:
     branches: [main]
-    paths:
-    - .github/workflows/test.yml
-    - tap_planetscaleapi/**
-    - tests/**
-    - pyproject.toml
-    - tox.ini
-    - uv.lock
   pull_request:
-    branches: [main]
-    paths:
-    - .github/workflows/test.yml
-    - tap_planetscaleapi/**
-    - tests/**
-    - pyproject.toml
-    - tox.ini
-    - uv.lock
+  merge_group:
   schedule:
   - cron: "0 10 * * *"
   workflow_dispatch:
@@ -32,60 +13,23 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  FORCE_COLOR: "1"
-  # renovate: datasource=pypi depName=uv
-  UV_VERSION: ~=0.13.6
+permissions: {}
 
 jobs:
-  build-package:
-    name: Build & verify package
-    runs-on: ubuntu-26.04
-    outputs:
-      supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@v3.0.2
-        id: baipp
-
-  test:
-    name: Test
-    runs-on: ubuntu-26.04
-    needs: build-package
-    env:
-      GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-    strategy:
-      fail-fast: true
-      max-parallel: 1
-      matrix:
-        python-version: ${{ fromJson(needs.build-package.outputs.supported-python-versions) }}
-    steps:
-    - uses: actions/checkout@v7.0.1
-    - uses: astral-sh/setup-uv@v10.4.0
-      with:
-        python-version: ${{ matrix.python-version }}
-        version: ${{ env.UV_VERSION }}
-    - name: Test with pytest
-      env:
-        TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID: ${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID }}
-        TAP_PLANETSCALEAPI_SERVICE_TOKEN: ${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN }}
-      run: |
-        uv run pytest
-
-  static:
-    name: Static Analysis
-    runs-on: ubuntu-26.04
-    steps:
-    - uses: actions/checkout@v7.0.1
-      with:
-        persist-credentials: false
-    - uses: astral-sh/setup-uv@v10.4.0
-      with:
-        version: ${{ env.UV_VERSION }}
-    - name: Static type checking
-      run: |
-        uv run mypy tap_planetscaleapi tests
-        uv run ty check tap_planetscaleapi tests
+  ci:
+    uses: reservoir-data/actions/.github/workflows/test-python.yml@v0.0.1a3
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      lint-args: -e typing
+      runtime-paths: |
+        tap_planetscaleapi/**
+        tests/**
+        pyproject.toml
+        uv.lock
+        .github/workflows/**
+    secrets:
+      test-env: |
+        TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID=${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID }}
+        TAP_PLANETSCALEAPI_SERVICE_TOKEN=${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN }}

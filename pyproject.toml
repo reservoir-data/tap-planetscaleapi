@@ -120,3 +120,25 @@ strict = true
 testpaths = [
   "tests",
 ]
+
+[tool.tox]
+requires = [ "tox>=4.55", "tox-uv>=1.35" ]
+env_list = [
+  "test",
+  "typing",
+]
+[tool.tox.env.test]
+description = "run tests on Python {py_dot_ver}"
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "dev" ]
+commands = [
+  [ "mypy", "tap_planetscaleapi", "tests" ],
+  [ "ty", "check", "tap_planetscaleapi", "tests" ],
+]
+labels = [ "check" ]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+dependency_groups = [ "dev" ]
+pass_env = [ "TAP_PLANETSCALEAPI_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
