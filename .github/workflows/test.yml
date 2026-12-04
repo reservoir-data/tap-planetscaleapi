@@ -23,12 +23,6 @@ jobs:
       pull-requests: read
     with:
       lint-args: -e typing
-      runtime-paths: |
-        tap_planetscaleapi/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID=${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID }}
