@@ -46,6 +46,7 @@ tap-planetscaleapi = "tap_planetscaleapi.tap:TapPlanetScaleAPI.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   "mypy>=1.18",
   "pytest>=9",
   "requests-cache>=1.3.2",
@@ -79,6 +80,9 @@ flake8-copyright.author = "Edgar Ramírez-Mondragón"
 flake8-copyright.min-file-size = 1024  # Avoid enforcing a header on files smaller than 1024 bytes.
 isort.known-first-party = [ "tap_planetscaleapi" ]
 pydocstyle.convention = "google"
+
+[tool.deptry.per_rule_ignores]
+DEP002 = [ "s3fs" ]  # imported at runtime by fsspec
 
 [tool.pyproject-fmt]
 max_supported_python = "3.16"
@@ -124,9 +128,14 @@ testpaths = [
 [tool.tox]
 requires = [ "tox>=4.55", "tox-uv>=1.35" ]
 env_list = [
+  "dependencies",
   "test",
   "typing",
 ]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "src" ] ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
 [tool.tox.env.typing]
