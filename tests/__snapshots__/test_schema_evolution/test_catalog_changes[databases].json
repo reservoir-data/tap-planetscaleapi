@@ -60,6 +60,15 @@
     {
       "breadcrumb": [
         "properties",
+        "development_branches_limit"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "production_branches_count"
       ],
       "metadata": {
@@ -106,109 +115,6 @@
       "breadcrumb": [
         "properties",
         "at_development_branch_usage_limit"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "state"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "import_check_errors"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "started_at"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "finished_at"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "data_source"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "data_source",
-        "properties",
-        "hostname"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "data_source",
-        "properties",
-        "port"
-      ],
-      "metadata": {
-        "inclusion": "available"
-      }
-    },
-    {
-      "breadcrumb": [
-        "properties",
-        "data_import",
-        "properties",
-        "data_source",
-        "properties",
-        "database"
       ],
       "metadata": {
         "inclusion": "available"
@@ -336,6 +242,50 @@
     {
       "breadcrumb": [
         "properties",
+        "region",
+        "properties",
+        "neki_supported"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "tenancy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "available"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "availability_zones"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "html_url"
       ],
       "metadata": {
@@ -417,6 +367,15 @@
     {
       "breadcrumb": [
         "properties",
+        "deletion_protected"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "resizing"
       ],
       "metadata": {
@@ -481,6 +440,15 @@
       "breadcrumb": [
         "properties",
         "restrict_branch_region"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "prefer_instant"
       ],
       "metadata": {
         "inclusion": "available"
@@ -577,6 +545,15 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "encryption_key_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -654,83 +631,6 @@
           "null"
         ]
       },
-      "data_import": {
-        "properties": {
-          "data_source": {
-            "properties": {
-              "database": {
-                "description": "Database name of the data source",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "hostname": {
-                "description": "Hostname of the data source",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "port": {
-                "description": "Port of the data source",
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "hostname",
-              "port",
-              "database"
-            ],
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "finished_at": {
-            "description": "When the import finished",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "import_check_errors": {
-            "description": "Errors encountered during the import check",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "started_at": {
-            "description": "When the import started",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "state": {
-            "description": "State of the data import",
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "state",
-          "import_check_errors",
-          "started_at",
-          "finished_at",
-          "data_source"
-        ],
-        "type": [
-          "object",
-          "null"
-        ]
-      },
       "default_branch": {
         "description": "The default branch for the database",
         "type": [
@@ -759,10 +659,31 @@
           "null"
         ]
       },
+      "deletion_protected": {
+        "description": "Whether deletion protection is enabled for the database",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "development_branches_count": {
         "description": "The total number of database development branches",
         "type": [
           "integer",
+          "null"
+        ]
+      },
+      "development_branches_limit": {
+        "description": "The current maximum number of development branches. Change it with development_branches_limit on the database PATCH endpoint, up to 5000.",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "encryption_key_id": {
+        "description": "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -857,6 +778,13 @@
           "null"
         ]
       },
+      "prefer_instant": {
+        "description": "Whether deploy requests default to instant deploy when it is available",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "production_branch_web_console": {
         "description": "Whether web console is enabled for production branches",
         "type": [
@@ -880,6 +808,53 @@
       },
       "region": {
         "properties": {
+          "availability_zones": {
+            "items": {
+              "properties": {
+                "default": {
+                  "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "Provider availability zone ID when available (e.g. AWS use1-az1).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "id",
+                "default"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "available": {
+            "description": "Whether new databases can be created in the region",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "current_default": {
             "description": "True if the region is the default for new branch creation",
             "type": [
@@ -922,6 +897,13 @@
               "null"
             ]
           },
+          "neki_supported": {
+            "description": "Whether the region supports Neki databases",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "postgresql_supported": {
             "description": "Whether the region supports PostgreSQL databases",
             "type": [
@@ -952,6 +934,13 @@
               "string",
               "null"
             ]
+          },
+          "tenancy": {
+            "description": "Whether the region is shared, or private to the organization (single or managed)",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -964,7 +953,9 @@
           "slug",
           "current_default",
           "mysql_supported",
-          "postgresql_supported"
+          "postgresql_supported",
+          "neki_supported",
+          "tenancy"
         ],
         "type": [
           "object",
@@ -1042,6 +1033,7 @@
       "branches_count",
       "open_schema_recommendations_count",
       "development_branches_count",
+      "development_branches_limit",
       "production_branches_count",
       "multiple_admins_required_for_deletion",
       "ready",
@@ -1057,6 +1049,7 @@
       "default_branch_table_count",
       "default_branch",
       "require_approval_for_deploy",
+      "deletion_protected",
       "resizing",
       "resize_queued",
       "config_changing",
@@ -1064,6 +1057,7 @@
       "allow_data_branching",
       "foreign_keys_enabled",
       "restrict_branch_region",
+      "prefer_instant",
       "insights_raw_queries",
       "plan",
       "insights_enabled",

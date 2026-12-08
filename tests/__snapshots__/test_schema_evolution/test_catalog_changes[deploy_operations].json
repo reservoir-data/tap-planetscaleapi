@@ -175,6 +175,24 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "lock_failure_phase"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "locked_table"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -240,6 +258,20 @@
       },
       "keyspace_name": {
         "description": "The keyspace modified by the deploy operation",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lock_failure_phase": {
+        "description": "The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "locked_table": {
+        "description": "The table the failed lock wait was for. Null when the failure was not a lock wait timeout",
         "type": [
           "string",
           "null"
@@ -345,7 +377,9 @@
       "table_recently_used",
       "table_recently_used_at",
       "removed_foreign_key_names",
-      "deploy_errors"
+      "deploy_errors",
+      "lock_failure_phase",
+      "locked_table"
     ],
     "type": [
       "object",

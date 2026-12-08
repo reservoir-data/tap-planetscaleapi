@@ -293,6 +293,17 @@
         "properties",
         "deployment",
         "properties",
+        "aggressive_cutover"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "deployment",
+        "properties",
         "created_at"
       ],
       "metadata": {
@@ -349,6 +360,28 @@
         "deployment",
         "properties",
         "force_cutover_requested_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "deployment",
+        "properties",
+        "retry_requested"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "deployment",
+        "properties",
+        "retry_requested_at"
       ],
       "metadata": {
         "inclusion": "available"
@@ -1049,6 +1082,13 @@
               "null"
             ]
           },
+          "aggressive_cutover": {
+            "description": "Whether this deploy request opted in to aggressive cutover. When enabled, Vitess kills blocking queries and transactions on the first cutover attempt. A false value does not disable a database-wide aggressive cutover setting.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "auto_cutover": {
             "description": "Whether or not to automatically cutover once deployment is finished",
             "type": [
@@ -1184,9 +1224,58 @@
                   ]
                 },
                 "deploy_errors": {
-                  "description": "Deploy errors for the deploy operation summary",
+                  "items": {
+                    "properties": {
+                      "docs_url": {
+                        "description": "A link to documentation explaining the deploy error, if present",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lock_failure_phase": {
+                        "description": "The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "locked_table": {
+                        "description": "The table the failed lock wait was for. Null when the failure was not a lock wait timeout",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "message": {
+                        "description": "The deploy error message",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "shard": {
+                        "description": "The shard the deploy error occurred on",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "shard",
+                      "message",
+                      "docs_url",
+                      "lock_failure_phase",
+                      "locked_table"
+                    ],
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "type": [
-                    "string",
+                    "array",
                     "null"
                   ]
                 },
@@ -1449,6 +1538,20 @@
                     "null"
                   ]
                 },
+                "lock_failure_phase": {
+                  "description": "The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "locked_table": {
+                  "description": "The table the failed lock wait was for. Null when the failure was not a lock wait timeout",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "operation_name": {
                   "description": "The operation name of the deploy operation",
                   "type": [
@@ -1549,7 +1652,9 @@
                 "table_recently_used",
                 "table_recently_used_at",
                 "removed_foreign_key_names",
-                "deploy_errors"
+                "deploy_errors",
+                "lock_failure_phase",
+                "locked_table"
               ],
               "type": [
                 "object",
@@ -1702,6 +1807,20 @@
               "null"
             ]
           },
+          "retry_requested": {
+            "description": "Whether a retry of failed operations was requested within the retry window",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "retry_requested_at": {
+            "description": "When a retry of failed operations was last requested",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "schema_last_updated_at": {
             "description": "When the schema was last updated for the deployment",
             "type": [
@@ -1771,11 +1890,14 @@
           "id",
           "auto_cutover",
           "auto_delete_branch",
+          "aggressive_cutover",
           "created_at",
           "cutover_at",
           "cutover_expiring",
           "finished_at",
           "force_cutover_requested_at",
+          "retry_requested",
+          "retry_requested_at",
           "queued_at",
           "ready_to_cutover_at",
           "started_at",

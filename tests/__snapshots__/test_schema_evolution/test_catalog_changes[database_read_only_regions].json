@@ -219,6 +219,50 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "neki_supported"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "tenancy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "available"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "availability_zones"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -304,6 +348,53 @@
       },
       "region": {
         "properties": {
+          "availability_zones": {
+            "items": {
+              "properties": {
+                "default": {
+                  "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "Provider availability zone ID when available (e.g. AWS use1-az1).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "id",
+                "default"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "available": {
+            "description": "Whether new databases can be created in the region",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "current_default": {
             "description": "True if the region is the default for new branch creation",
             "type": [
@@ -346,6 +437,13 @@
               "null"
             ]
           },
+          "neki_supported": {
+            "description": "Whether the region supports Neki databases",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "postgresql_supported": {
             "description": "Whether the region supports PostgreSQL databases",
             "type": [
@@ -376,6 +474,13 @@
               "string",
               "null"
             ]
+          },
+          "tenancy": {
+            "description": "Whether the region is shared, or private to the organization (single or managed)",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -388,7 +493,9 @@
           "slug",
           "current_default",
           "mysql_supported",
-          "postgresql_supported"
+          "postgresql_supported",
+          "neki_supported",
+          "tenancy"
         ],
         "type": [
           "object",
