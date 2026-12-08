@@ -168,6 +168,15 @@
     {
       "breadcrumb": [
         "properties",
+        "neki_router_replicas_per_cell_limit"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "has_card"
       ],
       "metadata": {
@@ -178,6 +187,42 @@
       "breadcrumb": [
         "properties",
         "payment_info_required"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "allow_llm_usage"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "llm_usage_blocked"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "mcp_access_level"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "multiple_admins_required_for_database_deletion"
       ],
       "metadata": {
         "inclusion": "available"
@@ -198,6 +243,13 @@
   "replication_method": "FULL_TABLE",
   "schema": {
     "properties": {
+      "allow_llm_usage": {
+        "description": "Whether or not LLM-powered features are enabled for the organization",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "billing_email": {
         "description": "The billing email of the organization",
         "type": [
@@ -269,8 +321,29 @@
           "null"
         ]
       },
+      "llm_usage_blocked": {
+        "description": "Whether or not LLM usage is blocked for the organization. When true, LLM-powered features are disabled and can't be enabled",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "managed_tenancy": {
         "description": "Whether or not the organization has managed tenancy enabled",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "mcp_access_level": {
+        "description": "The query access level MCP clients can be granted for the organization (none, read_only, or read_write)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "multiple_admins_required_for_database_deletion": {
+        "description": "Whether deleting any database in the organization needs approval from two admins",
         "type": [
           "boolean",
           "null"
@@ -280,6 +353,13 @@
         "description": "The name of the organization",
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "neki_router_replicas_per_cell_limit": {
+        "description": "The Neki router replica limit per cell for the organization",
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -357,8 +437,13 @@
       "idp_managed_roles",
       "invoice_budget_amount",
       "keyspace_shard_limit",
+      "neki_router_replicas_per_cell_limit",
       "has_card",
-      "payment_info_required"
+      "payment_info_required",
+      "allow_llm_usage",
+      "llm_usage_blocked",
+      "mcp_access_level",
+      "multiple_admins_required_for_database_deletion"
     ],
     "type": [
       "object",

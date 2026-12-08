@@ -123,7 +123,43 @@
     {
       "breadcrumb": [
         "properties",
+        "vtgate_name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "vtgate_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "vtgate_autoscaling"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "vtgate_max_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "vtgate_target_cpu_utilization"
       ],
       "metadata": {
         "inclusion": "available"
@@ -187,6 +223,15 @@
       "breadcrumb": [
         "properties",
         "safe_migrations"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "deletion_protected"
       ],
       "metadata": {
         "inclusion": "available"
@@ -501,7 +546,69 @@
     {
       "breadcrumb": [
         "properties",
+        "region",
+        "properties",
+        "neki_supported"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "tenancy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "available"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "region",
+        "properties",
+        "availability_zones"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "parent_branch"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "encryption_key_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "default_configuration_profile"
       ],
       "metadata": {
         "inclusion": "available"
@@ -586,10 +693,24 @@
           "null"
         ]
       },
+      "default_configuration_profile": {
+        "description": "The name of the default configuration profile for a Neki branch",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "deleted_at": {
         "description": "When the branch was deleted",
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "deletion_protected": {
+        "description": "Whether deletion protection is enabled for the branch",
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -600,8 +721,15 @@
           "null"
         ]
       },
+      "encryption_key_id": {
+        "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "has_read_only_replicas": {
-        "description": "True if the branch has read-only replica servers",
+        "description": "True if the branch has servers dedicated to read traffic",
         "type": [
           "boolean",
           "null"
@@ -700,6 +828,53 @@
       },
       "region": {
         "properties": {
+          "availability_zones": {
+            "items": {
+              "properties": {
+                "default": {
+                  "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "Provider availability zone ID when available (e.g. AWS use1-az1).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "id",
+                "default"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "available": {
+            "description": "Whether new databases can be created in the region",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "current_default": {
             "description": "True if the region is the default for new branch creation",
             "type": [
@@ -742,6 +917,13 @@
               "null"
             ]
           },
+          "neki_supported": {
+            "description": "Whether the region supports Neki databases",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "postgresql_supported": {
             "description": "Whether the region supports PostgreSQL databases",
             "type": [
@@ -772,6 +954,13 @@
               "string",
               "null"
             ]
+          },
+          "tenancy": {
+            "description": "Whether the region is shared, or private to the organization (single or managed)",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -784,7 +973,9 @@
           "slug",
           "current_default",
           "mysql_supported",
-          "postgresql_supported"
+          "postgresql_supported",
+          "neki_supported",
+          "tenancy"
         ],
         "type": [
           "object",
@@ -911,10 +1102,31 @@
           "null"
         ]
       },
+      "vtgate_autoscaling": {
+        "description": "Whether VTGate autoscaling is enabled",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "vtgate_count": {
         "description": "The number of vtgate instances in the branch",
         "type": [
           "integer",
+          "null"
+        ]
+      },
+      "vtgate_max_count": {
+        "description": "The maximum number of VTGate instances when autoscaling is enabled",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "vtgate_name": {
+        "description": "The public SKU representing the VTGate size",
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -932,6 +1144,13 @@
           "string",
           "null"
         ]
+      },
+      "vtgate_target_cpu_utilization": {
+        "description": "The target CPU utilization for VTGate autoscaling",
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "required": [
@@ -943,21 +1162,15 @@
       "restore_checklist_completed_at",
       "schema_last_updated_at",
       "kind",
-      "mysql_address",
-      "mysql_edge_address",
       "state",
-      "direct_vtgate",
-      "vtgate_size",
-      "vtgate_count",
       "cluster_name",
       "cluster_iops",
       "ready",
-      "schema_ready",
       "metal",
       "production",
       "safe_migrations",
+      "deletion_protected",
       "sharded",
-      "shard_count",
       "keyspace_count",
       "stale_schema",
       "actor",
@@ -968,8 +1181,7 @@
       "html_url",
       "url",
       "region",
-      "parent_branch",
-      "vtgate_options"
+      "parent_branch"
     ],
     "type": [
       "object",

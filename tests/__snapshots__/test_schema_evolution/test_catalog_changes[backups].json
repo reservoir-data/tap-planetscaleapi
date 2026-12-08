@@ -141,6 +141,24 @@
     {
       "breadcrumb": [
         "properties",
+        "emergency"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "emergency_source"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "restored_branches"
       ],
       "metadata": {
@@ -686,7 +704,6 @@
           "retention_unit",
           "frequency_value",
           "frequency_unit",
-          "schedule_time",
           "schedule_day",
           "schedule_week",
           "created_at",
@@ -766,6 +783,20 @@
       },
       "deleted_at": {
         "description": "When the backup was deleted",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "emergency": {
+        "description": "Whether the backup is an immediate backup that may affect database performance",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "emergency_source": {
+        "description": "The tablet type a MySQL clone backup was taken from",
         "type": [
           "string",
           "null"
@@ -986,6 +1017,7 @@
       "uncompressed_size",
       "protected",
       "required",
+      "emergency",
       "restored_branches",
       "actor"
     ],

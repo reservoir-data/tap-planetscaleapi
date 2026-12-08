@@ -42,6 +42,8 @@ class PlanetScaleOpenAPISource(OpenAPISchema[StreamKey]):
                 key.method,
                 "responses",
                 str(key.expected_status),
+                "content",
+                "application/json",
                 "schema",
             ],
             self.spec,
@@ -49,12 +51,7 @@ class PlanetScaleOpenAPISource(OpenAPISchema[StreamKey]):
 
     @override
     def fetch_schema(self, key: StreamKey) -> dict[str, Any]:
-        from tap_planetscaleapi import streams  # ruff: ignore[import-outside-top-level]
-
-        schema = super().fetch_schema(key)["properties"]["data"]["items"]
-        if key.path == streams.BackupsStream.spec_path:
-            schema["properties"]["deleted_at"]["type"] = ["string", "null"]
-        return schema  # type: ignore[no-any-return]
+        return super().fetch_schema(key)["properties"]["data"]["items"]  # type: ignore[no-any-return]
 
 
 class SchemaFromPath(StreamSchema[StreamKey]):
