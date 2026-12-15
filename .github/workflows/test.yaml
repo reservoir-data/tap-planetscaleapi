@@ -20,7 +20,7 @@ jobs:
     uses: reservoir-data/actions/.github/workflows/test-python.yaml@a9dbbd12c9bc17d45d6a151c0a594f75ee81d9d7 # v0.0.1-alpha.3
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: read # needed by paths-filter to list changed files on pull requests
     secrets:
       test-env: |
         TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID=${{ secrets.TAP_PLANETSCALEAPI_SERVICE_TOKEN_ID }}
