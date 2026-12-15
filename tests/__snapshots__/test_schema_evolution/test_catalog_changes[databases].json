@@ -457,6 +457,15 @@
     {
       "breadcrumb": [
         "properties",
+        "repository_connected"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "insights_raw_queries"
       ],
       "metadata": {
@@ -807,8 +816,10 @@
         ]
       },
       "region": {
+        "description": "The default branch region",
         "properties": {
           "availability_zones": {
+            "description": "Availability zones in this region",
             "items": {
               "properties": {
                 "default": {
@@ -962,6 +973,13 @@
           "null"
         ]
       },
+      "repository_connected": {
+        "description": "Whether a repository is connected to the database",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "require_approval_for_deploy": {
         "description": "Whether an approval is required to deploy schema changes to this database",
         "type": [
@@ -1058,6 +1076,7 @@
       "foreign_keys_enabled",
       "restrict_branch_region",
       "prefer_instant",
+      "repository_connected",
       "insights_raw_queries",
       "plan",
       "insights_enabled",

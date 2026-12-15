@@ -145,6 +145,7 @@
   "schema": {
     "properties": {
       "availability_zones": {
+        "description": "Availability zones in this region",
         "items": {
           "properties": {
             "default": {

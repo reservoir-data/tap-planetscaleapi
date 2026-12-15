@@ -889,6 +889,7 @@
   "schema": {
     "properties": {
       "actor": {
+        "description": "The actor who created the deploy request",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -951,6 +952,7 @@
         ]
       },
       "branch_deleted_by": {
+        "description": "The actor who deleted the deploy request branch. Excluded from the slim view.",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -999,6 +1001,7 @@
         ]
       },
       "closed_by": {
+        "description": "The actor who closed the deploy request. Excluded from the slim view.",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -1047,8 +1050,10 @@
         ]
       },
       "deployment": {
+        "description": "The deployment for the deploy request",
         "properties": {
           "actor": {
+            "description": "The actor that initiated the deployment.",
             "properties": {
               "avatar_url": {
                 "description": "The URL of the actor's avatar",
@@ -1104,6 +1109,7 @@
             ]
           },
           "cancelled_actor": {
+            "description": "The actor that cancelled the deployment.",
             "properties": {
               "avatar_url": {
                 "description": "The URL of the actor's avatar",
@@ -1145,6 +1151,7 @@
             ]
           },
           "cutover_actor": {
+            "description": "The actor that initiated the cutover for the deployment.",
             "properties": {
               "avatar_url": {
                 "description": "The URL of the actor's avatar",
@@ -1200,6 +1207,7 @@
             ]
           },
           "deploy_operation_summaries": {
+            "description": "The summary of schema operations the deployment will perform",
             "items": {
               "properties": {
                 "can_drop_data": {
@@ -1224,6 +1232,7 @@
                   ]
                 },
                 "deploy_errors": {
+                  "description": "Deploy errors for the deploy operation summary",
                   "items": {
                     "properties": {
                       "docs_url": {
@@ -1308,6 +1317,7 @@
                   ]
                 },
                 "operations": {
+                  "description": "The individual deploy operations that make up this summary",
                   "items": {
                     "properties": {
                       "eta_seconds": {
@@ -1480,6 +1490,7 @@
             ]
           },
           "deploy_operations": {
+            "description": "The schema operations the deployment will perform",
             "items": {
               "properties": {
                 "can_drop_data": {

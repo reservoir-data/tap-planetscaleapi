@@ -336,7 +336,7 @@
         ]
       },
       "mcp_access_level": {
-        "description": "The query access level MCP clients can be granted for the organization (none, read_only, or read_write)",
+        "description": "The query access level MCP clients can be granted for the organization",
         "type": [
           "string",
           "null"
