@@ -278,6 +278,7 @@
   "schema": {
     "properties": {
       "actor": {
+        "description": "The actor who created the read-only region",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -347,8 +348,10 @@
         ]
       },
       "region": {
+        "description": "The region in which the read-only region was created",
         "properties": {
           "availability_zones": {
+            "description": "Availability zones in this region",
             "items": {
               "properties": {
                 "default": {

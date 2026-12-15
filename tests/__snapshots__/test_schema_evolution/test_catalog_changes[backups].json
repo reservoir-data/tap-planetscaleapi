@@ -547,6 +547,7 @@
   "schema": {
     "properties": {
       "actor": {
+        "description": "The actor who created the backup",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -581,6 +582,7 @@
         ]
       },
       "backup_policy": {
+        "description": "The backup policy that created this backup",
         "properties": {
           "created_at": {
             "description": "When the backup policy was created",
@@ -732,6 +734,7 @@
         ]
       },
       "database_branch": {
+        "description": "The database branch that this backup belongs to",
         "properties": {
           "created_at": {
             "description": "When the resource was created",
@@ -852,6 +855,7 @@
         ]
       },
       "restored_branches": {
+        "description": "Branches that have been restored with this backup",
         "items": {
           "properties": {
             "created_at": {
@@ -908,6 +912,7 @@
         ]
       },
       "schema_snapshot": {
+        "description": "The schema snapshot associated with this backup",
         "properties": {
           "created_at": {
             "description": "When the schema snapshot was created",

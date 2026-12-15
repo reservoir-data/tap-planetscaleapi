@@ -115,6 +115,7 @@
   "schema": {
     "properties": {
       "actor": {
+        "description": "The user who created the review",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",

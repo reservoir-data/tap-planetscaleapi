@@ -639,6 +639,7 @@
   "schema": {
     "properties": {
       "actor": {
+        "description": "The actor who created the branch",
         "properties": {
           "avatar_url": {
             "description": "The URL of the actor's avatar",
@@ -827,8 +828,10 @@
         ]
       },
       "region": {
+        "description": "Region in which the branch is deployed",
         "properties": {
           "availability_zones": {
+            "description": "Availability zones in this region",
             "items": {
               "properties": {
                 "default": {
@@ -990,6 +993,7 @@
         ]
       },
       "restored_from_branch": {
+        "description": "The parent branch from which the branch was restored",
         "properties": {
           "created_at": {
             "description": "When the resource was created",
