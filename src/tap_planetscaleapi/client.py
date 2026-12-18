@@ -35,7 +35,7 @@ class PlanetScaleOpenAPISource(OpenAPISchema[StreamKey]):
 
     @override
     def get_unresolved_schema(self, key: StreamKey) -> dict[str, Any]:
-        return get_in(  # type: ignore[no-any-return,no-untyped-call]
+        return get_in(  # mypy: ignore[no-any-return,no-untyped-call]
             [
                 "paths",
                 key.path,
@@ -51,7 +51,7 @@ class PlanetScaleOpenAPISource(OpenAPISchema[StreamKey]):
 
     @override
     def fetch_schema(self, key: StreamKey) -> dict[str, Any]:
-        return super().fetch_schema(key)["properties"]["data"]["items"]  # type: ignore[no-any-return]
+        return super().fetch_schema(key)["properties"]["data"]["items"]  # mypy: ignore[no-any-return]
 
 
 class SchemaFromPath(StreamSchema[StreamKey]):
