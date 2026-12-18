@@ -563,6 +563,15 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "backup_bucket"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -602,6 +611,13 @@
         "description": "Whether to automatically manage Rails migrations during deploy requests.",
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "backup_bucket": {
+        "description": "Beta: the S3 bucket that stores the database's backups and WAL archive",
+        "type": [
+          "string",
           "null"
         ]
       },
