@@ -7940,6 +7940,84 @@
             "description": "No changes to apply"
           }
         }
+      },
+      "delete": {
+        "operationId": "cancel_branch_change_request",
+        "tags": [
+          "Branch changes"
+        ],
+        "summary": "Cancel a change request",
+        "description": "Canceling an unfinished authentication method change also requires the same access as `update_branch_auth`.\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "The branch requires the pending change"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "204": {
+            "headers": {},
+            "description": "Cancels a change request"
+          }
+        }
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/changes/{id}": {
@@ -20824,6 +20902,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "planetscale_dedicated_pgbouncer_cpu_usage",
                   "planetscale_dedicated_pgbouncer_current_connections",
                   "planetscale_dedicated_pgbouncer_memory_usage",
@@ -20914,6 +20993,9 @@
                   "total_duration_millis",
                   "traffic_control_throttled",
                   "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count",
                   "violations",
                   "vtgate_cpu_avg_by_az",
                   "vtgate_cpu_by_az",
@@ -21226,7 +21308,9 @@
                 "type": "string",
                 "enum": [
                   "planetscale_backup_fetch_percent",
+                  "planetscale_backup_push_percent",
                   "planetscale_backup_restore_active",
+                  "planetscale_backup_wal_replay_percent",
                   "planetscale_dedicated_pgbouncer_cpu_usage",
                   "planetscale_dedicated_pgbouncer_current_client_connections",
                   "planetscale_dedicated_pgbouncer_current_connections",
@@ -21284,6 +21368,18 @@
             "in": "query",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Filter by component",
+            "name": "component",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hzinstance",
+                "hzbackupjob"
+              ]
             }
           }
         ],
@@ -21543,6 +21639,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "plan_change_score",
                   "queries",
                   "query_errors",
@@ -21556,7 +21653,10 @@
                   "rows_written",
                   "total_duration_millis",
                   "traffic_control_throttled",
-                  "traffic_control_warnings"
+                  "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count"
                 ]
               }
             }
@@ -22390,6 +22490,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "queries",
                   "query_errors",
                   "rows_affected_per_query",
@@ -22401,7 +22502,10 @@
                   "rows_written",
                   "total_duration_millis",
                   "traffic_control_throttled",
-                  "traffic_control_warnings"
+                  "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count"
                 ]
               }
             }
@@ -26236,84 +26340,6 @@
           "204": {
             "headers": {},
             "description": "No changes to apply"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "cancel_branch_change_request",
-        "tags": [
-          "Branch changes"
-        ],
-        "summary": "Cancel a change request",
-        "description": "Canceling an unfinished authentication method change also requires the same access as `update_branch_auth`.\n",
-        "parameters": [
-          {
-            "name": "organization",
-            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "database",
-            "description": "Database name slug from `list_databases`. Example: `app-db`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "branch",
-            "description": "Branch name from `list_branches`. Example: `main`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "security": [
-          {
-            "oauth2": [
-              "database:write_database"
-            ]
-          },
-          {
-            "oauth2": [
-              "organization:write_databases"
-            ]
-          },
-          {
-            "service_token": [
-              "write_database"
-            ]
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          },
-          "204": {
-            "headers": {},
-            "description": "Cancels a change request"
           }
         }
       }
@@ -39370,7 +39396,7 @@
           "Organization security groups"
         ],
         "summary": "Register a security group",
-        "description": "Register an AWS security group for an organization in a region\n",
+        "description": "Register an AWS security group for an organization in a region.\n\nRepeating the request with the same region, group ID, and owner ID returns the existing security group.\nIf the repeated request includes `description`, it replaces the stored one. Pass `null` to clear it.\n\n",
         "parameters": [
           {
             "name": "organization",
@@ -39441,7 +39467,7 @@
             "description": "Forbidden"
           },
           "422": {
-            "description": "Unprocessable Entity"
+            "description": "Invalid parameters, or the group is already registered for this region with a different owner"
           },
           "429": {
             "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
@@ -39451,7 +39477,18 @@
           },
           "201": {
             "headers": {},
-            "description": "Returns the registered security group",
+            "description": "Returns the newly registered security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
+          "200": {
+            "headers": {},
+            "description": "Returns the existing security group when it is already registered",
             "content": {
               "application/json": {
                 "schema": {
@@ -44865,6 +44902,10 @@
             "type": "integer",
             "description": "The total number of schema recommendations"
           },
+          "open_deploy_requests_count": {
+            "type": "integer",
+            "description": "The number of open deploy requests. Always 0 for PostgreSQL and Neki databases."
+          },
           "development_branches_count": {
             "type": "integer",
             "description": "The total number of database development branches"
@@ -45184,6 +45225,7 @@
           "branches_url",
           "branches_count",
           "open_schema_recommendations_count",
+          "open_deploy_requests_count",
           "development_branches_count",
           "development_branches_limit",
           "production_branches_count",
@@ -61117,6 +61159,30 @@
             ],
             "description": "The service name to set up private connectivity for the dedicated read replica"
           },
+          "network_peering": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "ready": {
+                "type": "boolean",
+                "description": "Whether the dedicated replica is configured for direct reads, not a live DNS or health check"
+              },
+              "hostname": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The dedicated read replica's direct PostgreSQL hostname on port 5433"
+              }
+            },
+            "required": [
+              "ready",
+              "hostname"
+            ],
+            "description": "Direct read access over network peering, or null when the branch is not ready or peering is not reported"
+          },
           "minimum_storage_bytes": {
             "type": [
               "integer",
@@ -61540,6 +61606,7 @@
           "access_host_url",
           "private_access_host_url",
           "private_connection_service_name",
+          "network_peering",
           "minimum_storage_bytes",
           "maximum_storage_bytes",
           "storage_autoscaling",
