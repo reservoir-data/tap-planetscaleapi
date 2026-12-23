@@ -51,6 +51,15 @@
     {
       "breadcrumb": [
         "properties",
+        "open_deploy_requests_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "development_branches_count"
       ],
       "metadata": {
@@ -789,6 +798,13 @@
           "null"
         ]
       },
+      "open_deploy_requests_count": {
+        "description": "The number of open deploy requests. Always 0 for PostgreSQL and Neki databases.",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "open_schema_recommendations_count": {
         "description": "The total number of schema recommendations",
         "type": [
@@ -1066,6 +1082,7 @@
       "branches_url",
       "branches_count",
       "open_schema_recommendations_count",
+      "open_deploy_requests_count",
       "development_branches_count",
       "development_branches_limit",
       "production_branches_count",
